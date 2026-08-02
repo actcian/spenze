@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Button, Input, toast } from "@heroui/react";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
@@ -42,6 +43,7 @@ export default function Categories() {
     ]);
     setDraft("");
     setError("");
+    toast.success("Category added");
   }
 
   async function saveRename(category: Category) {
@@ -80,6 +82,7 @@ export default function Categories() {
     if (window.confirm(`Delete ${category.name}?`)) {
       persist(categories.filter((item) => item.id !== category.id));
       setError("");
+      toast("Category deleted");
     }
   }
 
@@ -93,8 +96,8 @@ export default function Categories() {
           <h2>Add category</h2>
         </div>
         <div className="quickrow">
-          <input
-            className="field"
+          <Input
+            fullWidth
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Category name"
@@ -106,9 +109,9 @@ export default function Categories() {
               }
             }}
           />
-          <button className="button" type="button" onClick={add}>
+          <Button type="button" variant="primary" onPress={add}>
             Add
-          </button>
+          </Button>
         </div>
         {error && <p className="muted warning">{error}</p>}
       </div>
@@ -124,8 +127,8 @@ export default function Categories() {
             </div>
             <div className="expensebody">
               {editingId === category.id ? (
-                <input
-                  className="field"
+                <Input
+                  fullWidth
                   value={editName}
                   onChange={(event) => setEditName(event.target.value)}
                   aria-label={`Rename ${category.name}`}
@@ -141,29 +144,30 @@ export default function Categories() {
             <div className="actions">
               {editingId === category.id ? (
                 <>
-                  <button type="button" onClick={() => saveRename(category)}>
+                  <Button size="sm" variant="primary" onPress={() => void saveRename(category)}>
                     Save
-                  </button>
-                  <button type="button" onClick={() => setEditingId(null)}>
+                  </Button>
+                  <Button size="sm" variant="secondary" onPress={() => setEditingId(null)}>
                     Cancel
-                  </button>
+                  </Button>
                 </>
               ) : (
                 <>
-                  <button
-                    type="button"
-                    onClick={() => {
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    onPress={() => {
                       setEditingId(category.id);
                       setEditName(category.name);
                       setError("");
                     }}
                   >
                     Rename
-                  </button>
+                  </Button>
                   {!category.isDefault && (
-                    <button className="danger" type="button" onClick={() => remove(category)}>
+                    <Button size="sm" variant="danger-soft" onPress={() => remove(category)}>
                       Delete
-                    </button>
+                    </Button>
                   )}
                 </>
               )}

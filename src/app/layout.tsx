@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ExpenseProvider } from "@/components/expense-provider";
+import { Providers } from "@/components/providers";
 
 const sans = Source_Sans_3({
   subsets: ["latin"],
@@ -25,9 +26,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`light ${sans.variable} ${serif.variable}`} data-theme="light">
       <body>
-        <ExpenseProvider>{children}</ExpenseProvider>
+        <Providers>
+          <ExpenseProvider>{children}</ExpenseProvider>
+        </Providers>
         <script
           dangerouslySetInnerHTML={{
             __html: `if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js')`,

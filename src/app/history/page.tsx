@@ -2,7 +2,9 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Button, Input, buttonVariants } from "@heroui/react";
 import { AppShell } from "@/components/app-shell";
+import { FieldSelect } from "@/components/field-select";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
 import { CategoryGlyph } from "@/components/icons";
@@ -113,37 +115,33 @@ export default function History() {
       <div className="stack">
       <div className="card">
         <div className="filtergrid">
-          <input
-            className="field"
+          <Input
+            fullWidth
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search description or tags…"
             aria-label="Search expenses"
           />
-          <select
-            className="field"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
+          <FieldSelect
             aria-label="Filter by category"
-          >
-            <option value="">All categories</option>
-            {categoryOptions.map((value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </select>
-          <select
-            className="field"
-            value={sort}
-            onChange={(event) => setSort(event.target.value)}
+            value={category || "__all__"}
+            onChange={(value) => setCategory(value === "__all__" ? "" : value)}
+            options={[
+              { id: "__all__", label: "All categories" },
+              ...categoryOptions.map((value) => ({ id: value, label: value })),
+            ]}
+          />
+          <FieldSelect
             aria-label="Sort expenses"
-          >
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="highest">Highest first</option>
-            <option value="lowest">Lowest first</option>
-          </select>
+            value={sort}
+            onChange={setSort}
+            options={[
+              { id: "newest", label: "Newest first" },
+              { id: "oldest", label: "Oldest first" },
+              { id: "highest", label: "Highest first" },
+              { id: "lowest", label: "Lowest first" },
+            ]}
+          />
         </div>
       </div>
 
@@ -151,15 +149,15 @@ export default function History() {
         <form className="card" onSubmit={saveEdit}>
           <div className="sectionhead">
             <h2>Edit expense</h2>
-            <button className="link" type="button" onClick={() => setEditing(null)}>
+            <Button size="sm" variant="ghost" type="button" onPress={() => setEditing(null)}>
               Cancel
-            </button>
+            </Button>
           </div>
           <div className="formgrid">
             <label className="fieldlabel">
               <span>Amount</span>
-              <input
-                className="field"
+              <Input
+                fullWidth
                 value={editAmount}
                 onChange={(event) => setEditAmount(event.target.value)}
                 inputMode="decimal"
@@ -168,8 +166,8 @@ export default function History() {
             </label>
             <label className="fieldlabel">
               <span>Description</span>
-              <input
-                className="field"
+              <Input
+                fullWidth
                 value={editDescription}
                 onChange={(event) => setEditDescription(event.target.value)}
                 aria-label="Edit description"
@@ -177,23 +175,17 @@ export default function History() {
             </label>
             <label className="fieldlabel">
               <span>Category</span>
-              <select
-                className="field"
-                value={editCategory}
-                onChange={(event) => setEditCategory(event.target.value)}
+              <FieldSelect
                 aria-label="Edit category"
-              >
-                {categoryOptions.map((value) => (
-                  <option key={value} value={value}>
-                    {value}
-                  </option>
-                ))}
-              </select>
+                value={editCategory}
+                onChange={setEditCategory}
+                options={categoryOptions.map((value) => ({ id: value, label: value }))}
+              />
             </label>
             <label className="fieldlabel">
               <span>Date</span>
-              <input
-                className="field"
+              <Input
+                fullWidth
                 type="date"
                 value={editDate}
                 onChange={(event) => setEditDate(event.target.value)}
@@ -202,17 +194,17 @@ export default function History() {
             </label>
             <label className="fieldlabel">
               <span>Tags</span>
-              <input
-                className="field"
+              <Input
+                fullWidth
                 value={editTags}
                 onChange={(event) => setEditTags(event.target.value)}
                 placeholder="work travel"
                 aria-label="Edit tags"
               />
             </label>
-            <button className="button" type="submit">
+            <Button fullWidth type="submit" variant="primary">
               Save changes
-            </button>
+            </Button>
           </div>
         </form>
       )}
@@ -228,19 +220,19 @@ export default function History() {
               : "Try a different search or clear filters."}
           </p>
           {expenses.length === 0 ? (
-            <Link className="button" href="/">
+            <Link className={buttonVariants({ variant: "primary" })} href="/">
               Go to Today
             </Link>
           ) : hasFilters ? (
-            <button
-              className="button"
-              onClick={() => {
+            <Button
+              variant="primary"
+              onPress={() => {
                 setSearch("");
                 setCategory("");
               }}
             >
               Clear filters
-            </button>
+            </Button>
           ) : null}
         </div>
       )}
@@ -281,15 +273,15 @@ export default function History() {
                 </div>
                 <div className="price">{money.format(expense.amount)}</div>
                 <div className="actions">
-                  <button type="button" onClick={() => startEdit(expense)}>
+                  <Button size="sm" variant="secondary" onPress={() => startEdit(expense)}>
                     Edit
-                  </button>
-                  <button type="button" onClick={() => duplicateExpense(expense.id)}>
+                  </Button>
+                  <Button size="sm" variant="secondary" onPress={() => void duplicateExpense(expense.id)}>
                     Duplicate
-                  </button>
-                  <button className="danger" type="button" onClick={() => remove(expense.id)}>
+                  </Button>
+                  <Button size="sm" variant="danger-soft" onPress={() => void remove(expense.id)}>
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}

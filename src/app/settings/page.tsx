@@ -1,6 +1,7 @@
 "use client";
 
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useRef } from "react";
+import { Button, toast } from "@heroui/react";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
@@ -19,7 +20,6 @@ function download(filename: string, content: string, type: string) {
 export default function Settings() {
   const { expenses, replaceExpenses } = useExpenses();
   const input = useRef<HTMLInputElement>(null);
-  const [message, setMessage] = useState("");
 
   function exportCsv() {
     const header = ["Date", "Time", "Amount", "Currency", "Description", "Category", "Tags"];
@@ -38,12 +38,12 @@ export default function Settings() {
         .join(",");
     });
     download("spenze.csv", [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
-    setMessage("CSV downloaded.");
+    toast.success("CSV downloaded.");
   }
 
   function exportJson() {
     download("spenze-backup.json", JSON.stringify(expenses, null, 2), "application/json");
-    setMessage("JSON backup downloaded.");
+    toast.success("JSON backup downloaded.");
   }
 
   async function importBackup(event: ChangeEvent<HTMLInputElement>) {
@@ -54,9 +54,9 @@ export default function Settings() {
       if (!Array.isArray(data)) throw new Error("invalid");
       const parsed = data.map((item) => storedExpenseSchema.parse(item)) as Expense[];
       await replaceExpenses(parsed);
-      setMessage(`Imported ${parsed.length} expenses.`);
+      toast.success(`Imported ${parsed.length} expenses.`);
     } catch {
-      setMessage("That file is not a valid Spenze backup.");
+      toast.danger("That file is not a valid Spenze backup.");
     }
     event.target.value = "";
   }
@@ -64,7 +64,7 @@ export default function Settings() {
   async function clearAll() {
     if (!window.confirm("Delete all expenses on this device?")) return;
     await replaceExpenses([]);
-    setMessage("All expenses cleared.");
+    toast("All expenses cleared.");
   }
 
   return (
@@ -80,15 +80,15 @@ export default function Settings() {
             Data stays in this browser. Importing replaces expenses on this device.
           </p>
           <div className="formgrid">
-            <button className="button" type="button" onClick={exportCsv}>
+            <Button fullWidth variant="primary" onPress={exportCsv}>
               Download CSV
-            </button>
-            <button className="field" type="button" onClick={exportJson}>
+            </Button>
+            <Button fullWidth variant="secondary" onPress={exportJson}>
               Download JSON backup
-            </button>
-            <button className="field" type="button" onClick={() => input.current?.click()}>
+            </Button>
+            <Button fullWidth variant="secondary" onPress={() => input.current?.click()}>
               Import JSON backup
-            </button>
+            </Button>
             <input
               ref={input}
               type="file"
@@ -103,17 +103,10 @@ export default function Settings() {
           <div className="card">
             <h2>Storage</h2>
             <p className="muted">{expenses.length} expenses stored in this browser.</p>
-            <button className="field dangerbtn" type="button" onClick={clearAll}>
+            <Button fullWidth variant="danger-soft" onPress={() => void clearAll()}>
               Clear all expenses
-            </button>
+            </Button>
           </div>
-          {message && (
-            <div className="card">
-              <p role="status" className="muted">
-                {message}
-              </p>
-            </div>
-          )}
         </div>
       </div>
     </AppShell>
