@@ -4,14 +4,118 @@ import { ChangeEvent, useRef, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
-import { escapeCsv } from "@/lib/domain";
+import { escapeCsv, storedExpenseSchema } from "@/lib/domain";
 import { Expense } from "@/lib/expense-repository";
 
-function download(filename: string, content: string, type: string) { const url = URL.createObjectURL(new Blob([content], { type })); const link = document.createElement("a"); link.href = url; link.download = filename; link.click(); URL.revokeObjectURL(url); }
+function download(filename: string, content: string, type: string) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
 
 export default function Settings() {
-  const { expenses, replaceExpenses } = useExpenses(); const input = useRef<HTMLInputElement>(null); const [message, setMessage] = useState("");
-  function exportCsv() { const header = ["Date", "Time", "Amount", "Currency", "Description", "Merchant", "Category", "Tags", "Payment method", "Note"]; const rows = expenses.map((expense) => { const date = new Date(expense.expenseDate); return [date.toISOString().slice(0, 10), date.toTimeString().slice(0, 5), expense.amount, "THB", expense.description, expense.merchant, expense.category, expense.tags.join(";"), expense.paymentMethod, expense.note].map(escapeCsv).join(","); }); download("spendtrace.csv", [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8"); }
-  async function importBackup(event: ChangeEvent<HTMLInputElement>) { const file = event.target.files?.[0]; if (!file) return; try { const data: unknown = JSON.parse(await file.text()); if (!Array.isArray(data) || !data.every((value) => typeof value === "object" && value !== null && typeof (value as Expense).id === "string" && typeof (value as Expense).amount === "number")) throw new Error(); await replaceExpenses(data as Expense[]); setMessage(`Imported ${data.length} expenses.`); } catch { setMessage("That file is not a valid SpendTrace backup."); } event.target.value = ""; }
-  return <AppShell><PageTitle eyebrow="Your preferences" title="Settings" description="Choose how SpendTrace looks and feels."/><div className="grid lower"><div className="card"><div className="sectionhead"><h2>Regional preferences</h2></div>{[["Currency", "Thai Baht (THB)"], ["Timezone", "Asia/Bangkok"], ["First day of week", "Monday"], ["Date format", "2 Aug 2026"]].map(([label, value]) => <label key={label} className="setting"><small className="muted">{label}</small><select className="field"><option>{value}</option></select></label>)}<button className="button" onClick={() => setMessage("Preferences saved on this device.")}>Save preferences</button></div><div className="grid"><div className="card"><h2>Appearance</h2><div className="chips"><button className="chip active">System</button><button className="chip secondary">Light</button><button className="chip secondary">Dark</button></div></div><div className="card"><h2>Take your data with you</h2><p className="muted">Your local data stays portable. Importing replaces expenses on this device.</p><div className="formgrid"><button className="button" onClick={exportCsv}>Download CSV</button><button className="field" onClick={() => download("spendtrace-backup.json", JSON.stringify(expenses, null, 2), "application/json")}>Download JSON backup</button><button className="field" onClick={() => input.current?.click()}>Import JSON backup</button><input ref={input} type="file" accept="application/json" hidden onChange={importBackup}/>{message && <p role="status" className="muted">{message}</p>}</div></div><div className="card"><h2>Storage</h2><p className="muted">Frontend-only mode · {expenses.length} expenses stored in this browser.</p></div></div></div></AppShell>;
+  const { expenses, replaceExpenses } = useExpenses();
+  const input = useRef<HTMLInputElement>(null);
+  const [message, setMessage] = useState("");
+
+  function exportCsv() {
+    const header = ["Date", "Time", "Amount", "Currency", "Description", "Category", "Tags"];
+    const rows = expenses.map((expense) => {
+      const date = new Date(expense.expenseDate);
+      return [
+        date.toISOString().slice(0, 10),
+        date.toTimeString().slice(0, 5),
+        expense.amount,
+        "THB",
+        expense.description,
+        expense.category,
+        expense.tags.join(";"),
+      ]
+        .map(escapeCsv)
+        .join(",");
+    });
+    download("spendtrace.csv", [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+    setMessage("CSV downloaded.");
+  }
+
+  function exportJson() {
+    download("spendtrace-backup.json", JSON.stringify(expenses, null, 2), "application/json");
+    setMessage("JSON backup downloaded.");
+  }
+
+  async function importBackup(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const data: unknown = JSON.parse(await file.text());
+      if (!Array.isArray(data)) throw new Error("invalid");
+      const parsed = data.map((item) => storedExpenseSchema.parse(item)) as Expense[];
+      await replaceExpenses(parsed);
+      setMessage(`Imported ${parsed.length} expenses.`);
+    } catch {
+      setMessage("That file is not a valid SpendTrace backup.");
+    }
+    event.target.value = "";
+  }
+
+  async function clearAll() {
+    if (!window.confirm("Delete all expenses on this device?")) return;
+    await replaceExpenses([]);
+    setMessage("All expenses cleared.");
+  }
+
+  return (
+    <AppShell>
+      <PageTitle title="Settings" description="Export, import, or clear local data." />
+
+      <div className="grid lower stack-sm">
+        <div className="card">
+          <div className="sectionhead">
+            <h2>Backup</h2>
+          </div>
+          <p className="muted">
+            Data stays in this browser. Importing replaces expenses on this device.
+          </p>
+          <div className="formgrid">
+            <button className="button" type="button" onClick={exportCsv}>
+              Download CSV
+            </button>
+            <button className="field" type="button" onClick={exportJson}>
+              Download JSON backup
+            </button>
+            <button className="field" type="button" onClick={() => input.current?.click()}>
+              Import JSON backup
+            </button>
+            <input
+              ref={input}
+              type="file"
+              accept="application/json"
+              hidden
+              onChange={importBackup}
+            />
+          </div>
+        </div>
+
+        <div className="stack-sm">
+          <div className="card">
+            <h2>Storage</h2>
+            <p className="muted">{expenses.length} expenses stored in this browser.</p>
+            <button className="field dangerbtn" type="button" onClick={clearAll}>
+              Clear all expenses
+            </button>
+          </div>
+          {message && (
+            <div className="card">
+              <p role="status" className="muted">
+                {message}
+              </p>
+            </div>
+          )}
+        </div>
+      </div>
+    </AppShell>
+  );
 }

@@ -1,1 +1,14 @@
-export function PageTitle({eyebrow,title,description}:{eyebrow:string,title:string,description:string}){return <><div className="eyebrow">{eyebrow}</div><h1 className="title">{title}</h1><p className="subtitle">{description}</p></>}
+export function PageTitle({
+  title,
+  description,
+}: {
+  title: string;
+  description?: string;
+}) {
+  return (
+    <header className="pagehead">
+      <h1 className="title">{title}</h1>
+      {description ? <p className="subtitle">{description}</p> : null}
+    </header>
+  );
+}
