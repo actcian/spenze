@@ -18,7 +18,7 @@ const serif = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "SpendTrace",
+  title: "Spenze",
   description: "Personal expense journal stored in your browser.",
   manifest: "/manifest.webmanifest",
 };

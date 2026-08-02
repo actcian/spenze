@@ -1,4 +1,4 @@
-# SpendTrace
+# Spenze
 
 Mobile-first personal expense journal. Frontend-only: no accounts, API keys, or database. Data stays in the browser.
 

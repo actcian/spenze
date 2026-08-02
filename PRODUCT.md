@@ -12,7 +12,7 @@ People who want a fast personal expense journal on their phone or desktop browse
 
 ## Product Purpose
 
-SpendTrace lets someone capture a spend in a few seconds, then review history, totals, and categories later. Success is a trustworthy local journal that stays out of the way.
+Spenze lets someone capture a spend in a few seconds, then review history, totals, and categories later. Success is a trustworthy local journal that stays out of the way.
 
 ## Positioning
 
@@ -34,7 +34,7 @@ Used as an installable web app / browser tab. Data lives in localStorage on that
 
 ## Brand Commitments
 
-- Name: SpendTrace
+- Name: Spenze
 - Voice: direct, short, non-wellness, non-marketing
 - Brand mark: circle with a warm stroke accent (see `public/icon.svg` and `BrandMark`)
 

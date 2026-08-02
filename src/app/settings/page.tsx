@@ -37,12 +37,12 @@ export default function Settings() {
         .map(escapeCsv)
         .join(",");
     });
-    download("spendtrace.csv", [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
+    download("spenze.csv", [header.join(","), ...rows].join("\n"), "text/csv;charset=utf-8");
     setMessage("CSV downloaded.");
   }
 
   function exportJson() {
-    download("spendtrace-backup.json", JSON.stringify(expenses, null, 2), "application/json");
+    download("spenze-backup.json", JSON.stringify(expenses, null, 2), "application/json");
     setMessage("JSON backup downloaded.");
   }
 
@@ -56,7 +56,7 @@ export default function Settings() {
       await replaceExpenses(parsed);
       setMessage(`Imported ${parsed.length} expenses.`);
     } catch {
-      setMessage("That file is not a valid SpendTrace backup.");
+      setMessage("That file is not a valid Spenze backup.");
     }
     event.target.value = "";
   }

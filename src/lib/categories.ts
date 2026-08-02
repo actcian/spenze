@@ -1,3 +1,5 @@
+import { getStorageItem, setStorageItem } from "./storage";
+
 export type CategoryIconName =
   | "food"
   | "transport"
@@ -14,7 +16,8 @@ export type Category = {
   isDefault: boolean;
 };
 
-export const CATEGORIES_KEY = "spendtrace.categories.v1";
+export const CATEGORIES_KEY = "spenze.categories.v1";
+const LEGACY_CATEGORIES_KEYS = ["spendtrace.categories.v1"];
 
 export const DEFAULT_CATEGORIES: Category[] = [
   { id: "food", name: "Food & Drink", icon: "food", color: "#e99054", isDefault: true },
@@ -42,13 +45,14 @@ const LEGACY_ICON_MAP: Record<string, CategoryIconName> = {
 };
 
 function normalizeCategory(value: Category): Category {
-  const mapped = LEGACY_ICON_MAP[value.icon] ?? DEFAULT_CATEGORIES.find((item) => item.id === value.id)?.icon;
+  const mapped =
+    LEGACY_ICON_MAP[value.icon] ?? DEFAULT_CATEGORIES.find((item) => item.id === value.id)?.icon;
   return { ...value, icon: mapped ?? "other" };
 }
 
 export function loadCategories(): Category[] {
   if (typeof localStorage === "undefined") return DEFAULT_CATEGORIES;
-  const stored = localStorage.getItem(CATEGORIES_KEY);
+  const stored = getStorageItem(CATEGORIES_KEY, LEGACY_CATEGORIES_KEYS);
   if (!stored) return DEFAULT_CATEGORIES;
   try {
     const value: unknown = JSON.parse(stored);
@@ -60,7 +64,11 @@ export function loadCategories(): Category[] {
 }
 
 export function saveCategories(categories: Category[]) {
-  localStorage.setItem(CATEGORIES_KEY, JSON.stringify(categories.map(normalizeCategory)));
+  setStorageItem(
+    CATEGORIES_KEY,
+    JSON.stringify(categories.map(normalizeCategory)),
+    LEGACY_CATEGORIES_KEYS,
+  );
 }
 
 export function categoryIconName(name: string, categories = loadCategories()): CategoryIconName {

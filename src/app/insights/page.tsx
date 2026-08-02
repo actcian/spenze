@@ -86,7 +86,10 @@ export default function Insights() {
                 <div className="barwrap" key={index}>
                   <div
                     className={`bar ${index === 6 ? "today" : ""}`}
-                    style={{ height: Math.max(5, (day.amount / maximum) * 110) }}
+                    style={{
+                      height: Math.max(5, (day.amount / maximum) * 110),
+                      animationDelay: `${index * 45}ms`,
+                    }}
                   />
                   {day.label}
                 </div>

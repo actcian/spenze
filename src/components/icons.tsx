@@ -43,11 +43,20 @@ export function BrandMark({ size = 22, className }: { size?: number; className?:
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      className={className}
+      className={`brand-mark ${className ?? ""}`.trim()}
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.75" />
+      <circle
+        className="brand-mark-ring"
+        cx="12"
+        cy="12"
+        r="8.25"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+      />
       <path
+        className="brand-mark-stroke"
         d="M7.75 13.25c2.1 2.55 5.1 3.35 8.75.15"
         fill="none"
         stroke="var(--orange, #e99054)"
