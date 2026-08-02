@@ -60,7 +60,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span>SpendTrace</span>
             </div>
           </header>
-          {children}
+          <div className="page-enter" key={path}>
+            {children}
+          </div>
         </main>
       </div>
       <nav className="bottom">

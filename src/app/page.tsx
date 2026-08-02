@@ -37,6 +37,7 @@ export default function Dashboard() {
   const [quick, setQuick] = useState("");
   const [quickWarning, setQuickWarning] = useState("");
   const [addedId, setAddedId] = useState<string>();
+  const [justSaved, setJustSaved] = useState(false);
   const amountRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -84,12 +85,14 @@ export default function Dashboard() {
       tags,
     });
     setAddedId(expense.id);
+    setJustSaved(true);
     setAmount("");
     setDescription("");
     setExpenseDate(toDateInputValue(new Date()));
     setTags([]);
     localStorage.removeItem("spendtrace-draft");
     localStorage.setItem("spendtrace-category", category);
+    window.setTimeout(() => setJustSaved(false), 700);
     window.setTimeout(() => setAddedId(undefined), 5000);
   }
 
@@ -124,7 +127,8 @@ export default function Dashboard() {
 
       <div className="stack">
       <div className="hero">
-        <form className="card entry" onSubmit={save}>
+        <form className={`card entry ${justSaved ? "entry-saved" : ""}`} onSubmit={save}>
+          <div className="entry-ink" aria-hidden="true" />
           <h2>New expense</h2>
           <div className="amountrow">
             <span className="currency">฿</span>
@@ -132,7 +136,7 @@ export default function Dashboard() {
               ref={amountRef}
               value={amount}
               onChange={(event) => setAmount(event.target.value)}
-              className="amount"
+              className={`amount ${amount ? "has-value" : ""}`}
               inputMode="decimal"
               placeholder="0"
               aria-label="Amount"
@@ -205,17 +209,17 @@ export default function Dashboard() {
             {quickWarning && <p className="muted warning">{quickWarning}</p>}
           </div>
           <div className="grid stats">
-            <div className="card stat">
+            <div className={`card stat ${justSaved ? "stat-pulse" : ""}`}>
               <small>Today</small>
-              <strong>{money.format(totalSince(expenses, today))}</strong>
+              <strong key={`today-${expenses.length}`}>{money.format(totalSince(expenses, today))}</strong>
             </div>
-            <div className="card stat">
+            <div className={`card stat ${justSaved ? "stat-pulse" : ""}`} style={{ animationDelay: "40ms" }}>
               <small>This week</small>
-              <strong>{money.format(totalSince(expenses, week))}</strong>
+              <strong key={`week-${expenses.length}`}>{money.format(totalSince(expenses, week))}</strong>
             </div>
-            <div className="card stat">
+            <div className={`card stat ${justSaved ? "stat-pulse" : ""}`} style={{ animationDelay: "80ms" }}>
               <small>This month</small>
-              <strong>{money.format(totalSince(expenses, month))}</strong>
+              <strong key={`month-${expenses.length}`}>{money.format(totalSince(expenses, month))}</strong>
             </div>
           </div>
         </div>
@@ -233,7 +237,10 @@ export default function Dashboard() {
           <p className="muted">No expenses yet. Add one above.</p>
         )}
         {recent.map((expense) => (
-          <div className="expense" key={expense.id}>
+          <div
+            className={`expense ${expense.id === addedId ? "expense-new" : ""}`}
+            key={expense.id}
+          >
             <div
               className="icon"
               style={{

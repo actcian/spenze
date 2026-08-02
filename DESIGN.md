@@ -109,7 +109,15 @@ Mobile-first shell with bottom nav; desktop sticky sidebar from 800px. Use the 4
 
 ## Elevation & Depth
 
-Soft card shadow only (`0 5px 22px` tinted). No glow halos. Toast uses a stronger elevated shadow for temporary feedback.
+Soft card shadow only (`0 4px 18px` tinted). No decorative glow kitsch. Toast uses a stronger elevated shadow for temporary feedback.
+
+## Motion
+
+Operate-mode motion thesis: **ink settling on paper**.
+- Focal: expense-added sequence (entry settle + ink flash + new row reveal + toast + stat tick)
+- Atmosphere: slow cream wash + capture-card ink breath
+- Feedback: chip/button press, amount scale, brand stroke draw, page enter, insight bars
+- Respect `prefers-reduced-motion`
 
 ## Shapes
 
