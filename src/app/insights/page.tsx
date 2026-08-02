@@ -57,60 +57,62 @@ export default function Insights() {
     <AppShell>
       <PageTitle title="Insights" description="Totals for today, this week, and this month." />
 
-      <div className="grid stats" style={{ marginTop: 24 }}>
-        <div className="card stat">
-          <small>Today</small>
-          <strong>{money.format(total(beginning("day")))}</strong>
-        </div>
-        <div className="card stat">
-          <small>This week</small>
-          <strong>{money.format(total(beginning("week")))}</strong>
-        </div>
-        <div className="card stat">
-          <small>This month</small>
-          <strong>{money.format(total(monthStart))}</strong>
-        </div>
-      </div>
-
-      <div className="grid lower">
-        <div className="card">
-          <div className="sectionhead">
-            <h2>Last seven days</h2>
-            <span className="muted">
-              {money.format(days.reduce((sum, day) => sum + day.amount, 0))}
-            </span>
+      <div className="stack">
+        <div className="grid stats">
+          <div className="card stat">
+            <small>Today</small>
+            <strong>{money.format(total(beginning("day")))}</strong>
           </div>
-          <div className="bars">
-            {days.map((day, index) => (
-              <div className="barwrap" key={index}>
-                <div
-                  className={`bar ${index === 6 ? "today" : ""}`}
-                  style={{ height: Math.max(5, (day.amount / maximum) * 110) }}
-                />
-                {day.label}
+          <div className="card stat">
+            <small>This week</small>
+            <strong>{money.format(total(beginning("week")))}</strong>
+          </div>
+          <div className="card stat">
+            <small>This month</small>
+            <strong>{money.format(total(monthStart))}</strong>
+          </div>
+        </div>
+
+        <div className="grid lower">
+          <div className="card">
+            <div className="sectionhead">
+              <h2>Last seven days</h2>
+              <span className="muted">
+                {money.format(days.reduce((sum, day) => sum + day.amount, 0))}
+              </span>
+            </div>
+            <div className="bars">
+              {days.map((day, index) => (
+                <div className="barwrap" key={index}>
+                  <div
+                    className={`bar ${index === 6 ? "today" : ""}`}
+                    style={{ height: Math.max(5, (day.amount / maximum) * 110) }}
+                  />
+                  {day.label}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="card">
+            <div className="sectionhead">
+              <h2>By category</h2>
+            </div>
+            {loading && <p className="muted">Loading…</p>}
+            {!loading && categories.length === 0 && (
+              <p className="muted">Add an expense to see category totals.</p>
+            )}
+            {categories.map(([category, amount]) => (
+              <div className="share-row" key={category}>
+                <div className="share-meta">
+                  <strong>{category}</strong>
+                  <span>{money.format(amount)}</span>
+                </div>
+                <div className="progress">
+                  <div style={{ width: `${monthTotal ? (amount / monthTotal) * 100 : 0}%` }} />
+                </div>
               </div>
             ))}
           </div>
-        </div>
-        <div className="card">
-          <div className="sectionhead">
-            <h2>By category</h2>
-          </div>
-          {loading && <p className="muted">Loading…</p>}
-          {!loading && categories.length === 0 && (
-            <p className="muted">Add an expense to see category totals.</p>
-          )}
-          {categories.map(([category, amount]) => (
-            <div key={category} style={{ margin: "18px 0" }}>
-              <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <strong>{category}</strong>
-                <span>{money.format(amount)}</span>
-              </div>
-              <div className="progress">
-                <div style={{ width: `${monthTotal ? (amount / monthTotal) * 100 : 0}%` }} />
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </AppShell>

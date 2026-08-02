@@ -29,22 +29,33 @@ typography:
 rounded:
   sm: "8px"
   md: "14px"
-  lg: "24px"
+  lg: "20px"
 spacing:
-  sm: "8px"
-  md: "18px"
-  lg: "28px"
+  1: "4px"
+  2: "8px"
+  3: "12px"
+  4: "16px"
+  5: "20px"
+  6: "24px"
+  7: "32px"
+  8: "40px"
+  9: "48px"
+  page-x-mobile: "16px"
+  page-x-desktop: "40px"
+  stack: "24px"
+  card: "20px"
+  form: "12px"
 components:
   button-primary:
     backgroundColor: "{colors.orange}"
     textColor: "{colors.ink}"
     rounded: "{rounded.md}"
-    padding: "15px 20px"
+    padding: "13px 20px"
   icon-tile:
     backgroundColor: "{colors.mint}"
     textColor: "{colors.green}"
-    rounded: "{rounded.md}"
-    size: "44px"
+    rounded: "12px"
+    size: "40px"
 ---
 
 ## Overview
@@ -61,7 +72,7 @@ Display titles use Georgia. Body and controls use the current sans stack. Prefer
 
 ## Layout
 
-Mobile-first shell with bottom nav; desktop sticky sidebar from 800px. Cards use 24px radius; forms use 14px fields. Tight grouping inside cards, generous section gaps.
+Mobile-first shell with bottom nav; desktop sticky sidebar from 800px. Use the 4-unit spacing scale (`--space-1`…`--space-9`). Page sections stack at 24px (`.stack`); peer cards at 16px (`.grid` / `.stack-sm`). Card padding is 20px; form controls gap at 12px. Page titles use `.pagehead` with 8px under the heading and 24px before content. Desktop hides the mobile topbar brand (sidebar owns branding).
 
 ## Elevation & Depth
 

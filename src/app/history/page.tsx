@@ -110,7 +110,8 @@ export default function History() {
     <AppShell>
       <PageTitle title="History" description="Search, edit, and clean up past expenses." />
 
-      <div className="card" style={{ marginTop: 24 }}>
+      <div className="stack">
+      <div className="card">
         <div className="filtergrid">
           <input
             className="field"
@@ -147,7 +148,7 @@ export default function History() {
       </div>
 
       {editing && (
-        <form className="card" style={{ marginTop: 18 }} onSubmit={saveEdit}>
+        <form className="card" onSubmit={saveEdit}>
           <div className="sectionhead">
             <h2>Edit expense</h2>
             <button className="link" type="button" onClick={() => setEditing(null)}>
@@ -216,7 +217,7 @@ export default function History() {
         </form>
       )}
 
-      {loading && <p className="muted" style={{ marginTop: 24 }}>Loading…</p>}
+      {loading && <p className="muted">Loading…</p>}
 
       {!loading && filtered.length === 0 && (
         <div className="card empty">
@@ -227,13 +228,12 @@ export default function History() {
               : "Try a different search or clear filters."}
           </p>
           {expenses.length === 0 ? (
-            <Link className="button" href="/" style={{ display: "inline-block", marginTop: 12 }}>
+            <Link className="button" href="/">
               Go to Today
             </Link>
           ) : hasFilters ? (
             <button
               className="button"
-              style={{ marginTop: 12 }}
               onClick={() => {
                 setSearch("");
                 setCategory("");
@@ -246,7 +246,7 @@ export default function History() {
       )}
 
       {[...groups].map(([day, items]) => (
-        <section key={day} style={{ marginTop: 26 }}>
+        <section className="day-section" key={day}>
           <div className="sectionhead">
             <h2>{day}</h2>
             <span className="muted">
@@ -296,6 +296,7 @@ export default function History() {
           </div>
         </section>
       ))}
+      </div>
     </AppShell>
   );
 }

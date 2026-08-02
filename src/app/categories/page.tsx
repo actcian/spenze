@@ -87,7 +87,8 @@ export default function Categories() {
     <AppShell>
       <PageTitle title="Categories" description="Used when you add or edit expenses." />
 
-      <div className="card" style={{ marginTop: 24 }}>
+      <div className="stack">
+      <div className="card">
         <div className="sectionhead">
           <h2>Add category</h2>
         </div>
@@ -112,9 +113,9 @@ export default function Categories() {
         {error && <p className="muted warning">{error}</p>}
       </div>
 
-      <div className="categorygrid" style={{ marginTop: 18 }}>
+      <div className="categorygrid">
         {categories.map((category) => (
-          <div className="card expense" key={category.id}>
+          <div className="card row" key={category.id}>
             <div
               className="icon"
               style={{ background: `${category.color}22`, color: category.color }}
@@ -169,6 +170,7 @@ export default function Categories() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </AppShell>
   );

@@ -117,10 +117,13 @@ export default function Dashboard() {
 
   return (
     <AppShell>
-      <h1 className="title">Today</h1>
-      <p className="subtitle">Add a spend, then keep moving.</p>
+      <header className="pagehead">
+        <h1 className="title">Today</h1>
+        <p className="subtitle">Add a spend, then keep moving.</p>
+      </header>
 
-      <div className="hero" style={{ marginTop: 24 }}>
+      <div className="stack">
+      <div className="hero">
         <form className="card entry" onSubmit={save}>
           <h2>New expense</h2>
           <div className="amountrow">
@@ -218,7 +221,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="card" style={{ marginTop: 18 }}>
+      <div className="card">
         <div className="sectionhead">
           <h2>Recent</h2>
           <Link className="link" href="/history">
@@ -257,6 +260,7 @@ export default function Dashboard() {
             <div className="price">{money.format(expense.amount)}</div>
           </div>
         ))}
+      </div>
       </div>
 
       {addedId && (

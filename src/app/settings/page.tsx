@@ -71,7 +71,7 @@ export default function Settings() {
     <AppShell>
       <PageTitle title="Settings" description="Export, import, or clear local data." />
 
-      <div className="grid lower" style={{ marginTop: 24 }}>
+      <div className="grid lower stack-sm">
         <div className="card">
           <div className="sectionhead">
             <h2>Backup</h2>
@@ -79,7 +79,7 @@ export default function Settings() {
           <p className="muted">
             Data stays in this browser. Importing replaces expenses on this device.
           </p>
-          <div className="formgrid" style={{ marginTop: 16 }}>
+          <div className="formgrid">
             <button className="button" type="button" onClick={exportCsv}>
               Download CSV
             </button>
@@ -99,7 +99,7 @@ export default function Settings() {
           </div>
         </div>
 
-        <div className="grid">
+        <div className="stack-sm">
           <div className="card">
             <h2>Storage</h2>
             <p className="muted">{expenses.length} expenses stored in this browser.</p>
