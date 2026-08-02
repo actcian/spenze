@@ -1,5 +1,5 @@
 ---
-name: SpendTrace
+name: Spenze
 description: Calm local expense journal with warm ink and mint accents
 colors:
   ink: "#18332d"

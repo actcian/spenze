@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <aside className="side">
           <div className="brand">
             <BrandMark />
-            <span>SpendTrace</span>
+            <span>Spenze</span>
           </div>
           <nav className="sidenav">
             {items.map(({ href, label, Icon }) => (
@@ -57,7 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <header className="topbar">
             <div className="brand">
               <BrandMark />
-              <span>SpendTrace</span>
+              <span>Spenze</span>
             </div>
           </header>
           <div className="page-enter" key={path}>

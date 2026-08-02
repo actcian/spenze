@@ -5,12 +5,14 @@ import {
   ExpenseQuery,
   ExpenseRepository,
 } from "./expense-repository";
+import { getStorageItem, setStorageItem } from "./storage";
 
-const STORAGE_KEY = "spendtrace.expenses.v1";
+const STORAGE_KEY = "spenze.expenses.v1";
+const LEGACY_STORAGE_KEYS = ["spendtrace.expenses.v1"];
 
 export class LocalExpenseRepository implements ExpenseRepository {
   private read(): Expense[] {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = getStorageItem(STORAGE_KEY, LEGACY_STORAGE_KEYS);
     if (!stored) return [];
     try {
       const value: unknown = JSON.parse(stored);
@@ -21,7 +23,7 @@ export class LocalExpenseRepository implements ExpenseRepository {
   }
 
   private write(expenses: Expense[]) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+    setStorageItem(STORAGE_KEY, JSON.stringify(expenses), LEGACY_STORAGE_KEYS);
   }
 
   async list(query: ExpenseQuery = {}) {

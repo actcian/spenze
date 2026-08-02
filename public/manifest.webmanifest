@@ -1,6 +1,6 @@
 {
-  "name": "SpendTrace",
-  "short_name": "SpendTrace",
+  "name": "Spenze",
+  "short_name": "Spenze",
   "description": "Personal expense journal stored in your browser",
   "start_url": "/",
   "display": "standalone",

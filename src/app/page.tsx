@@ -7,6 +7,12 @@ import { useExpenses } from "@/components/expense-provider";
 import { CategoryGlyph } from "@/components/icons";
 import { categoryColor, categoryIconName, loadCategories, type Category } from "@/lib/categories";
 import { fromDateInputValue, parseQuickEntry, toDateInputValue } from "@/lib/domain";
+import { getStorageItem, removeStorageItem, setStorageItem } from "@/lib/storage";
+
+const DRAFT_KEY = "spenze-draft";
+const CATEGORY_KEY = "spenze-category";
+const LEGACY_DRAFT_KEYS = ["spendtrace-draft"];
+const LEGACY_CATEGORY_KEYS = ["spendtrace-category"];
 
 const money = new Intl.NumberFormat("en-TH", {
   style: "currency",
@@ -44,7 +50,7 @@ export default function Dashboard() {
     amountRef.current?.focus();
     const storedCategories = loadCategories();
     setCategories(storedCategories);
-    const draft = localStorage.getItem("spendtrace-draft");
+    const draft = getStorageItem(DRAFT_KEY, LEGACY_DRAFT_KEYS);
     if (draft) {
       const value = JSON.parse(draft) as {
         amount?: string;
@@ -57,7 +63,7 @@ export default function Dashboard() {
       if (value.expenseDate) setExpenseDate(value.expenseDate);
       if (value.tags) setTags(value.tags);
     }
-    const savedCategory = localStorage.getItem("spendtrace-category");
+    const savedCategory = getStorageItem(CATEGORY_KEY, LEGACY_CATEGORY_KEYS);
     if (savedCategory && storedCategories.some((item) => item.name === savedCategory)) {
       setCategory(savedCategory);
     } else {
@@ -66,9 +72,10 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem(
-      "spendtrace-draft",
+    setStorageItem(
+      DRAFT_KEY,
       JSON.stringify({ amount, description, expenseDate, tags }),
+      LEGACY_DRAFT_KEYS,
     );
   }, [amount, description, expenseDate, tags]);
 
@@ -90,8 +97,8 @@ export default function Dashboard() {
     setDescription("");
     setExpenseDate(toDateInputValue(new Date()));
     setTags([]);
-    localStorage.removeItem("spendtrace-draft");
-    localStorage.setItem("spendtrace-category", category);
+    removeStorageItem(DRAFT_KEY, LEGACY_DRAFT_KEYS);
+    setStorageItem(CATEGORY_KEY, category, LEGACY_CATEGORY_KEYS);
     window.setTimeout(() => setJustSaved(false), 700);
     window.setTimeout(() => setAddedId(undefined), 5000);
   }
