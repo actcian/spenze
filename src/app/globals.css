@@ -26,6 +26,22 @@
   --radius-lg: 20px;
   --page-x: 16px;
   --page-bottom: 104px;
+
+  /* Type roles — Source Sans 3 + Source Serif 4 */
+  --font-ui: var(--font-sans), "Source Sans 3", ui-sans-serif, sans-serif;
+  --font-display: var(--font-serif), "Source Serif 4", ui-serif, serif;
+  --text-meta: 0.75rem; /* 12 */
+  --text-label: 0.8125rem; /* 13 */
+  --text-body: 1rem; /* 16 */
+  --text-button: 0.9375rem; /* 15 */
+  --text-section: 1.375rem; /* 22 */
+  --text-brand: 1.375rem; /* 22 */
+  --text-title: 2.125rem; /* 34 */
+  --text-title-lg: 2.25rem; /* 36 */
+  --text-title-sm: 1.875rem; /* 30 */
+  --text-amount: 3rem; /* 48 */
+  --text-amount-sm: 2.625rem; /* 42 */
+  --text-currency: 1.375rem; /* 22 */
 }
 
 * {
@@ -36,7 +52,11 @@ body {
   margin: 0;
   background: var(--cream);
   color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app {
@@ -67,8 +87,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font: 700 22px Georgia, serif;
-  letter-spacing: -0.5px;
+  font-family: var(--font-display);
+  font-size: var(--text-brand);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--ink);
 }
 
@@ -81,14 +104,21 @@ body {
 }
 
 .title {
-  font: 500 34px/1.05 Georgia, serif;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin: 0 0 var(--space-2);
 }
 
 .subtitle {
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
   color: var(--muted);
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .grid {
@@ -134,14 +164,21 @@ body {
 }
 
 .entry h2 {
-  font: 500 26px Georgia, serif;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
   margin: 0 0 var(--space-1);
 }
 
 .entry p {
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
   color: #b8c9c3;
-  font-size: 14px;
   margin: 0;
+  line-height: 1.4;
 }
 
 .amountrow {
@@ -152,7 +189,9 @@ body {
 }
 
 .currency {
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: var(--text-currency);
+  font-weight: 500;
   color: #b8c9c3;
 }
 
@@ -161,10 +200,13 @@ body {
   border: 0;
   outline: 0;
   color: white;
-  font-size: 48px;
+  font-family: var(--font-display);
+  font-size: var(--text-amount);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
   width: 100%;
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
-  font-weight: 600;
 }
 
 .field {
@@ -173,7 +215,9 @@ body {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: #fafaf7;
-  font-size: 16px;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 400;
   color: var(--ink);
   outline: none;
 }
@@ -222,6 +266,9 @@ body {
   padding: 9px 12px;
   white-space: nowrap;
   cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 500;
 }
 
 .chip.active {
@@ -233,8 +280,9 @@ body {
   border: 0;
   border-radius: var(--radius-md);
   padding: 13px var(--space-5);
-  font-weight: 800;
-  font-size: 15px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--text-button);
   cursor: pointer;
   background: #eb9b63;
   color: #21352f;
@@ -255,13 +303,19 @@ body {
 }
 
 .stat small {
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 500;
   color: var(--muted);
   display: block;
 }
 
 .stat strong {
   display: block;
-  font: 600 22px Georgia, serif;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 600;
+  letter-spacing: -0.015em;
   margin-top: var(--space-2);
 }
 
@@ -274,15 +328,20 @@ body {
 }
 
 .sectionhead h2 {
-  font: 500 22px Georgia, serif;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
   margin: 0;
 }
 
 .link {
+  font-family: var(--font-ui);
   color: var(--green);
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
-  font-size: 14px;
+  font-size: var(--text-label);
 }
 
 .row {
@@ -330,10 +389,16 @@ body {
 
 .expensebody strong {
   display: block;
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 600;
   line-height: 1.25;
 }
 
 .expensebody small {
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 400;
   color: var(--muted);
   display: block;
   margin-top: 2px;
@@ -341,7 +406,10 @@ body {
 }
 
 .price {
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
@@ -357,7 +425,9 @@ body {
   flex: 1;
   text-align: center;
   color: var(--muted);
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  font-weight: 500;
 }
 
 .bar {
@@ -388,7 +458,9 @@ body {
 .navitem {
   color: var(--muted);
   text-decoration: none;
-  font-size: 11px;
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  font-weight: 500;
   text-align: center;
   min-width: 58px;
   padding: var(--space-1) 0;
@@ -403,7 +475,7 @@ body {
 
 .navitem.active {
   color: var(--green);
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .offline {
@@ -415,7 +487,9 @@ body {
   color: white;
   padding: var(--space-2) var(--space-4);
   border-radius: 99px;
-  font-size: 12px;
+  font-family: var(--font-ui);
+  font-size: var(--text-meta);
+  font-weight: 500;
   z-index: 30;
 }
 
@@ -434,6 +508,9 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
 }
 
 .muted {
@@ -458,6 +535,9 @@ body {
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  font-weight: 600;
 }
 
 .actions .danger {
@@ -504,8 +584,10 @@ body {
 }
 
 .fieldlabel span {
+  font-family: var(--font-ui);
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-label);
+  font-weight: 500;
 }
 
 .entry .fieldlabel span {
@@ -513,9 +595,11 @@ body {
 }
 
 .tagline {
+  font-family: var(--font-ui);
   color: #b8c9c3;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-label);
+  font-weight: 400;
 }
 
 .warning {
@@ -581,7 +665,17 @@ body {
 }
 
 .card > h2 {
-  font: 500 22px Georgia, serif;
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--space-2);
+}
+
+.empty h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 500;
   margin: 0 0 var(--space-2);
 }
 
@@ -625,6 +719,9 @@ body {
     border-radius: 12px;
     text-decoration: none;
     color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    font-weight: 500;
   }
 
   .sidenav a svg {
@@ -634,14 +731,16 @@ body {
   .sidenav a.active {
     background: var(--mint);
     color: var(--green);
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .sidefoot {
     margin-top: auto;
     padding-top: var(--space-6);
     color: var(--muted);
-    font-size: 13px;
+    font-family: var(--font-ui);
+    font-size: var(--text-label);
+    font-weight: 400;
     line-height: 1.4;
   }
 
@@ -680,7 +779,7 @@ body {
   }
 
   .title {
-    font-size: 36px;
+    font-size: var(--text-title-lg);
   }
 }
 
@@ -702,7 +801,7 @@ body {
   }
 
   .title {
-    font-size: 30px;
+    font-size: var(--text-title-sm);
   }
 
   .pagehead {
@@ -714,7 +813,7 @@ body {
   }
 
   .amount {
-    font-size: 42px;
+    font-size: var(--text-amount-sm);
   }
 
   .button {

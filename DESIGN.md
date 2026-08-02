@@ -18,14 +18,43 @@ colors:
   category-other: "#84958f"
 typography:
   display:
-    fontFamily: "Georgia, serif"
+    fontFamily: "Source Serif 4, ui-serif, serif"
     fontSize: "36px"
     fontWeight: 500
-    lineHeight: 1.05
+    lineHeight: 1.1
+    letterSpacing: "-0.02em"
+  title:
+    fontFamily: "Source Serif 4, ui-serif, serif"
+    fontSize: "34px"
+    fontWeight: 500
+    lineHeight: 1.1
+  section:
+    fontFamily: "Source Serif 4, ui-serif, serif"
+    fontSize: "22px"
+    fontWeight: 500
+    lineHeight: 1.15
+  amount:
+    fontFamily: "Source Serif 4, ui-serif, serif"
+    fontSize: "48px"
+    fontWeight: 600
+    lineHeight: 1
   body:
-    fontFamily: "Arial, Helvetica, sans-serif"
+    fontFamily: "Source Sans 3, ui-sans-serif, sans-serif"
     fontSize: "16px"
     fontWeight: 400
+    lineHeight: 1.45
+  button:
+    fontFamily: "Source Sans 3, ui-sans-serif, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+  label:
+    fontFamily: "Source Sans 3, ui-sans-serif, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+  meta:
+    fontFamily: "Source Sans 3, ui-sans-serif, sans-serif"
+    fontSize: "12px"
+    fontWeight: 500
 rounded:
   sm: "8px"
   md: "14px"
@@ -68,7 +97,11 @@ Ink and cream carry the shell. Green/mint mark selection and navigation. Orange 
 
 ## Typography
 
-Display titles use Georgia. Body and controls use the current sans stack. Prefer short functional labels over eyebrows or poetic kickers.
+Two loaded families, clear roles:
+- **Source Serif 4** — brand, page titles, section heads, amounts, prices
+- **Source Sans 3** — body, labels, buttons, nav, metadata
+
+Weight ladder is 400 / 500 / 600 / 700 only. Size tokens: meta 12, label 13, button 15, body 16, section/brand 22, title 34–36, amount 42–48. Prefer short functional labels over eyebrows or poetic kickers.
 
 ## Layout
 
