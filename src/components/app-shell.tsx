@@ -3,13 +3,21 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  BrandMark,
+  CategoriesIcon,
+  HistoryIcon,
+  InsightsIcon,
+  SettingsIcon,
+  TodayIcon,
+} from "@/components/icons";
 
 const items = [
-  ["/", "⌂", "Today"],
-  ["/history", "◷", "History"],
-  ["/insights", "⌁", "Insights"],
-  ["/categories", "◇", "Categories"],
-  ["/settings", "⚙", "Settings"],
+  { href: "/", label: "Today", Icon: TodayIcon },
+  { href: "/history", label: "History", Icon: HistoryIcon },
+  { href: "/insights", label: "Insights", Icon: InsightsIcon },
+  { href: "/categories", label: "Categories", Icon: CategoriesIcon },
+  { href: "/settings", label: "Settings", Icon: SettingsIcon },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -31,11 +39,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="app">
       <div className="shell">
         <aside className="side">
-          <div className="brand">◎ SpendTrace</div>
+          <div className="brand">
+            <BrandMark />
+            <span>SpendTrace</span>
+          </div>
           <nav className="sidenav">
-            {items.map(([href, icon, label]) => (
+            {items.map(({ href, label, Icon }) => (
               <Link className={path === href ? "active" : undefined} key={href} href={href}>
-                {icon}　{label}
+                <Icon size={18} />
+                <span>{label}</span>
               </Link>
             ))}
           </nav>
@@ -43,15 +55,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </aside>
         <main className="main">
           <header className="topbar">
-            <div className="brand">◎ SpendTrace</div>
+            <div className="brand">
+              <BrandMark />
+              <span>SpendTrace</span>
+            </div>
           </header>
           {children}
         </main>
       </div>
       <nav className="bottom">
-        {items.map(([href, icon, label]) => (
+        {items.map(({ href, label, Icon }) => (
           <Link className={`navitem ${path === href ? "active" : ""}`} key={href} href={href}>
-            <span>{icon}</span>
+            <span className="navicon">
+              <Icon size={22} />
+            </span>
             {label}
           </Link>
         ))}

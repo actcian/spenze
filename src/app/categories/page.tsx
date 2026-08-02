@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
+import { CategoryGlyph } from "@/components/icons";
 import {
   DEFAULT_CATEGORIES,
   loadCategories,
@@ -37,7 +38,7 @@ export default function Categories() {
     }
     persist([
       ...categories,
-      { id: crypto.randomUUID(), name, icon: "◇", color: "#67a994", isDefault: false },
+      { id: crypto.randomUUID(), name, icon: "other", color: "#67a994", isDefault: false },
     ]);
     setDraft("");
     setError("");
@@ -114,8 +115,11 @@ export default function Categories() {
       <div className="categorygrid" style={{ marginTop: 18 }}>
         {categories.map((category) => (
           <div className="card expense" key={category.id}>
-            <div className="icon" style={{ background: `${category.color}22` }}>
-              {category.icon}
+            <div
+              className="icon"
+              style={{ background: `${category.color}22`, color: category.color }}
+            >
+              <CategoryGlyph name={category.icon} size={20} />
             </div>
             <div className="expensebody">
               {editingId === category.id ? (

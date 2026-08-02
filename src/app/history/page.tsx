@@ -5,7 +5,8 @@ import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
-import { categoryIcon, loadCategories, type Category } from "@/lib/categories";
+import { CategoryGlyph } from "@/components/icons";
+import { categoryColor, categoryIconName, loadCategories, type Category } from "@/lib/categories";
 import { fromDateInputValue, toDateInputValue } from "@/lib/domain";
 import { Expense } from "@/lib/expense-repository";
 
@@ -255,7 +256,15 @@ export default function History() {
           <div className="card">
             {items.map((expense) => (
               <div className="expense" key={expense.id}>
-                <div className="icon">{categoryIcon(expense.category, categories)}</div>
+                <div
+                  className="icon"
+                  style={{
+                    background: `${categoryColor(expense.category, categories)}22`,
+                    color: categoryColor(expense.category, categories),
+                  }}
+                >
+                  <CategoryGlyph name={categoryIconName(expense.category, categories)} size={20} />
+                </div>
                 <div className="expensebody">
                   <strong>{expense.description}</strong>
                   <small>

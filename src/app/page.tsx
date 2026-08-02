@@ -4,7 +4,8 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { useExpenses } from "@/components/expense-provider";
-import { categoryIcon, loadCategories, type Category } from "@/lib/categories";
+import { CategoryGlyph } from "@/components/icons";
+import { categoryColor, categoryIconName, loadCategories, type Category } from "@/lib/categories";
 import { fromDateInputValue, parseQuickEntry, toDateInputValue } from "@/lib/domain";
 
 const money = new Intl.NumberFormat("en-TH", {
@@ -160,6 +161,7 @@ export default function Dashboard() {
                   className={`chip ${category === value.name ? "active" : ""}`}
                   key={value.id}
                 >
+                  <CategoryGlyph name={value.icon} size={15} />
                   {value.name}
                 </button>
               ))}
@@ -229,7 +231,15 @@ export default function Dashboard() {
         )}
         {recent.map((expense) => (
           <div className="expense" key={expense.id}>
-            <div className="icon">{categoryIcon(expense.category, categories)}</div>
+            <div
+              className="icon"
+              style={{
+                background: `${categoryColor(expense.category, categories)}22`,
+                color: categoryColor(expense.category, categories),
+              }}
+            >
+              <CategoryGlyph name={categoryIconName(expense.category, categories)} size={20} />
+            </div>
             <div className="expensebody">
               <strong>{expense.description}</strong>
               <small>
