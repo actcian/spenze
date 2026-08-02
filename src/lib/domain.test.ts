@@ -1,0 +1,6 @@
+import {describe,expect,it} from "vitest";import {assertOwnership,escapeCsv,expenseSchema,parseQuickEntry,summarize} from "./domain";
+describe('expense validation',()=>{it('rejects zero and blank descriptions',()=>expect(expenseSchema.safeParse({amount:0,description:'',category:'Food',expenseDate:new Date()}).success).toBe(false));it('accepts a valid expense',()=>expect(expenseSchema.safeParse({amount:85,description:'coffee',category:'Food',expenseDate:new Date()}).success).toBe(true))});
+describe('quick entry',()=>it('parses amount, relative date, and tags',()=>{const now=new Date('2026-08-02T12:00:00Z');const p=parseQuickEntry('350 grab yesterday #work',now);expect(p.amount).toBe(350);expect(p.description).toBe('grab');expect(p.tags).toEqual(['work']);expect(p.date.getUTCDate()).toBe(1)}));
+describe('csv',()=>it('escapes commas, quotes, and formula injection',()=>{expect(escapeCsv('a,"b"')).toBe('"a,""b"""');expect(escapeCsv('=cmd')).toBe("'=cmd")}));
+describe('summary',()=>it('filters dates and totals values',()=>expect(summarize([{amount:10,expenseDate:new Date('2026-08-01')},{amount:50,expenseDate:new Date('2026-07-01')}],new Date('2026-08-01'),new Date('2026-08-02'))).toBe(10)));
+describe('ownership',()=>it('rejects cross-user access',()=>expect(()=>assertOwnership('a','b')).toThrow('Not authorized')));

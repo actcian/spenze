@@ -1,0 +1,1 @@
+export function PageTitle({eyebrow,title,description}:{eyebrow:string,title:string,description:string}){return <><div className="eyebrow">{eyebrow}</div><h1 className="title">{title}</h1><p className="subtitle">{description}</p></>}
