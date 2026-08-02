@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Button, Input, ToggleButton, toast } from "@heroui/react";
 import { AppShell } from "@/components/app-shell";
 import { useExpenses } from "@/components/expense-provider";
 import { CategoryGlyph } from "@/components/icons";
@@ -42,9 +43,9 @@ export default function Dashboard() {
   const [tags, setTags] = useState<string[]>([]);
   const [quick, setQuick] = useState("");
   const [quickWarning, setQuickWarning] = useState("");
-  const [addedId, setAddedId] = useState<string>();
   const [justSaved, setJustSaved] = useState(false);
   const amountRef = useRef<HTMLInputElement>(null);
+  const toastKeyRef = useRef<string | undefined>(undefined);
 
   useEffect(() => {
     amountRef.current?.focus();
@@ -91,7 +92,6 @@ export default function Dashboard() {
       expenseDate: date.toISOString(),
       tags,
     });
-    setAddedId(expense.id);
     setJustSaved(true);
     setAmount("");
     setDescription("");
@@ -100,7 +100,21 @@ export default function Dashboard() {
     removeStorageItem(DRAFT_KEY, LEGACY_DRAFT_KEYS);
     setStorageItem(CATEGORY_KEY, category, LEGACY_CATEGORY_KEYS);
     window.setTimeout(() => setJustSaved(false), 700);
-    window.setTimeout(() => setAddedId(undefined), 5000);
+
+    if (toastKeyRef.current) toast.close(toastKeyRef.current);
+    toastKeyRef.current = toast("Expense added", {
+      timeout: 5000,
+      variant: "success",
+      actionProps: {
+        children: "Undo",
+        variant: "tertiary",
+        onPress: () => {
+          void deleteExpense(expense.id);
+          if (toastKeyRef.current) toast.close(toastKeyRef.current);
+          toastKeyRef.current = undefined;
+        },
+      },
+    });
   }
 
   function applyQuickEntry() {
@@ -111,11 +125,6 @@ export default function Dashboard() {
     setTags(value.tags);
     setQuickWarning(value.uncertain ? "Check amount and description before saving." : "");
     setQuick("");
-  }
-
-  async function undo() {
-    if (addedId) await deleteExpense(addedId);
-    setAddedId(undefined);
   }
 
   const today = startOfDay();
@@ -150,8 +159,8 @@ export default function Dashboard() {
             />
           </div>
           <div className="formgrid">
-            <input
-              className="field"
+            <Input
+              fullWidth
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               placeholder="What was it for?"
@@ -159,8 +168,8 @@ export default function Dashboard() {
             />
             <label className="fieldlabel">
               <span>Date</span>
-              <input
-                className="field"
+              <Input
+                fullWidth
                 type="date"
                 value={expenseDate}
                 onChange={(event) => setExpenseDate(event.target.value)}
@@ -169,23 +178,24 @@ export default function Dashboard() {
             </label>
             <div className="chips" aria-label="Category">
               {categories.map((value) => (
-                <button
-                  type="button"
-                  onClick={() => setCategory(value.name)}
-                  className={`chip ${category === value.name ? "active" : ""}`}
+                <ToggleButton
                   key={value.id}
+                  isSelected={category === value.name}
+                  onChange={(selected) => {
+                    if (selected) setCategory(value.name);
+                  }}
                 >
                   <CategoryGlyph name={value.icon} size={15} />
                   {value.name}
-                </button>
+                </ToggleButton>
               ))}
             </div>
             {tags.length > 0 && (
               <p className="tagline">Tags: {tags.map((tag) => `#${tag}`).join(" ")}</p>
             )}
-            <button className="button" type="submit">
+            <Button fullWidth type="submit" variant="primary">
               Add expense
-            </button>
+            </Button>
           </div>
         </form>
 
@@ -196,8 +206,8 @@ export default function Dashboard() {
             </div>
             <p className="muted">Amount first. Optional: yesterday, #tags.</p>
             <div className="quickrow">
-              <input
-                className="field"
+              <Input
+                fullWidth
                 value={quick}
                 onChange={(event) => setQuick(event.target.value)}
                 placeholder="120 lunch yesterday #work"
@@ -209,9 +219,9 @@ export default function Dashboard() {
                   }
                 }}
               />
-              <button className="button" type="button" onClick={applyQuickEntry}>
+              <Button type="button" variant="primary" onPress={applyQuickEntry}>
                 Fill form
-              </button>
+              </Button>
             </div>
             {quickWarning && <p className="muted warning">{quickWarning}</p>}
           </div>
@@ -244,10 +254,7 @@ export default function Dashboard() {
           <p className="muted">No expenses yet. Add one above.</p>
         )}
         {recent.map((expense) => (
-          <div
-            className={`expense ${expense.id === addedId ? "expense-new" : ""}`}
-            key={expense.id}
-          >
+          <div className="expense" key={expense.id}>
             <div
               className="icon"
               style={{
@@ -276,15 +283,6 @@ export default function Dashboard() {
         ))}
       </div>
       </div>
-
-      {addedId && (
-        <div className="toast">
-          <span>Expense added</span>
-          <button className="link" onClick={undo}>
-            Undo
-          </button>
-        </div>
-      )}
     </AppShell>
   );
 }

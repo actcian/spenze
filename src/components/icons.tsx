@@ -176,6 +176,23 @@ export function OtherIcon(props: IconProps) {
   );
 }
 
+export function SunIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <circle cx="12" cy="12" r="3.75" />
+      <path d="M12 3.5v2.25M12 18.25V20.5M3.5 12h2.25M18.25 12H20.5M6.05 6.05l1.6 1.6M16.35 16.35l1.6 1.6M17.95 6.05l-1.6 1.6M7.65 16.35l-1.6 1.6" />
+    </BaseIcon>
+  );
+}
+
+export function MoonIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M18.5 13.35A6.75 6.75 0 0 1 10.65 5.5 6.9 6.9 0 1 0 18.5 13.35z" />
+    </BaseIcon>
+  );
+}
+
 export const categoryIcons: Record<CategoryIconName, (props: IconProps) => ReactElement> = {
   food: FoodIcon,
   transport: TransportIcon,

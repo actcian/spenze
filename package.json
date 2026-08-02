@@ -12,6 +12,8 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@heroui/react": "^3.2.3",
+    "@heroui/styles": "^3.2.3",
     "next": "^15.4.6",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

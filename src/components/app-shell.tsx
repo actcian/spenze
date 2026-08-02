@@ -11,6 +11,7 @@ import {
   SettingsIcon,
   TodayIcon,
 } from "@/components/icons";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const items = [
   { href: "/", label: "Today", Icon: TodayIcon },
@@ -39,9 +40,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="app">
       <div className="shell">
         <aside className="side">
-          <div className="brand">
-            <BrandMark />
-            <span>Spenze</span>
+          <div className="sidehead">
+            <div className="brand">
+              <BrandMark />
+              <span>Spenze</span>
+            </div>
+            <ThemeToggle />
           </div>
           <nav className="sidenav">
             {items.map(({ href, label, Icon }) => (
@@ -59,6 +63,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <BrandMark />
               <span>Spenze</span>
             </div>
+            <ThemeToggle />
           </header>
           <div className="page-enter" key={path}>
             {children}

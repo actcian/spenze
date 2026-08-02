@@ -10,6 +10,15 @@ colors:
   green: "#1d6b57"
   mint: "#dceee7"
   orange: "#e99054"
+  dark-canvas: "#0e1714"
+  dark-card: "#15221d"
+  dark-ink: "#e8efe9"
+  dark-muted: "#8fa39b"
+  dark-line: "#2a3c35"
+  dark-green: "#6bc4a8"
+  dark-mint: "#1c332c"
+  dark-orange: "#f0a46a"
+  entry-paper: "#f3eee4"
   category-food: "#e99054"
   category-transport: "#67a994"
   category-shopping: "#d4a65f"
@@ -89,11 +98,15 @@ components:
 
 ## Overview
 
-Operate-mode product UI: cream canvas, dark capture card, mint active states, terracotta CTA. Icons are authored SVG strokes (24×24 grid, ~1.75 stroke) — never emoji or unicode stand-ins.
+Operate-mode product UI: cream canvas, dark capture card, mint active states, terracotta CTA. Dark theme is a **night desk** shell with a **warm paper** capture card — composed, not inverted. Icons are authored SVG strokes (24×24 grid, ~1.75 stroke) — never emoji or unicode stand-ins.
 
 ## Colors
 
-Ink and cream carry the shell. Green/mint mark selection and navigation. Orange is reserved for primary actions and the brand accent stroke. Category tiles tint from their own color at ~13% fill with matching stroke icons.
+Ink and cream carry the light shell. Green/mint mark selection and navigation. Orange is reserved for primary actions and the brand accent stroke. Category tiles tint from their own color at ~13% fill with matching stroke icons.
+
+**Dark theme:** deep forest canvas (`#0e1714`), elevated cards (`#15221d`), brighter mint/green for nav and focus, slightly lifted orange. Capture uses warm paper (`#f3eee4`) with ink text so the amount-first form stays the brightest focal plane.
+
+Theme preference: `light` | `dark` | `system`, stored as `spenze.theme`. Topbar/sidebar quick toggle flips resolved light↔dark; Settings offers Light / Dark / System.
 
 ## Typography
 
@@ -105,17 +118,17 @@ Weight ladder is 400 / 500 / 600 / 700 only. Size tokens: meta 12, label 13, but
 
 ## Layout
 
-Mobile-first shell with bottom nav; desktop sticky sidebar from 800px. Use the 4-unit spacing scale (`--space-1`…`--space-9`). Page sections stack at 24px (`.stack`); peer cards at 16px (`.grid` / `.stack-sm`). Card padding is 20px; form controls gap at 12px. Page titles use `.pagehead` with 8px under the heading and 24px before content. Desktop hides the mobile topbar brand (sidebar owns branding).
+Mobile-first shell with bottom nav; desktop sticky sidebar from 800px. Use the 4-unit spacing scale (`--space-1`…`--space-9`). Page sections stack at 24px (`.stack`); peer cards at 16px (`.grid` / `.stack-sm`). Card padding is 20px; form controls gap at 12px. Page titles use `.pagehead` with 8px under the heading and 24px before content. Desktop hides the mobile topbar brand (sidebar owns branding) but keeps the theme toggle in the sidebar head.
 
 ## Elevation & Depth
 
-Soft card shadow only (`0 4px 18px` tinted). No decorative glow kitsch. Toast uses a stronger elevated shadow for temporary feedback.
+Soft card shadow only (`0 4px 18px` tinted light; deeper night shadow in dark). No decorative glow kitsch. Toast uses a stronger elevated shadow for temporary feedback.
 
 ## Motion
 
 Operate-mode motion thesis: **ink settling on paper**.
 - Focal: expense-added sequence (entry settle + ink flash + new row reveal + toast + stat tick)
-- Atmosphere: slow cream wash + capture-card ink breath
+- Atmosphere: slow cream/mint wash + capture-card ink breath
 - Feedback: chip/button press, amount scale, brand stroke draw, page enter, insight bars
 - Respect `prefers-reduced-motion`
 
@@ -127,14 +140,18 @@ Rounded rectangles throughout. Chips are pills. Icon tiles are 44×44 with 14px 
 
 - **BrandMark** — circle + warm accent stroke next to the wordmark
 - **Nav icons** — Today, History, Insights, Categories, Settings
+- **Theme icons** — Sun / Moon for the quick toggle
 - **Category glyphs** — food, transport, shopping, bills, health, other
-- **Capture form** — dark entry card with amount-first field
+- **Capture form** — light: dark ink entry; dark: warm paper entry
 - **Expense row** — colored icon tile + body + amount + actions
+- **HeroUI primitives** — Button, Input, Select, ToggleButton, Toast remapped to Spenze tokens
 
 ## Do's and Don'ts
 
 - Do keep one SVG icon family with consistent stroke weight and caps
 - Do tint category icon tiles from the category color
+- Do design dark elevation and capture contrast deliberately
 - Don't use emoji or unicode ornaments as icons
 - Don't add fake settings chrome or decorative avatars
 - Don't introduce purple gradients, glass kitsch, or nested cards
+- Don't mechanically invert the light palette for dark mode

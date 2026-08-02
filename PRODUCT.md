@@ -29,6 +29,7 @@ Used as an installable web app / browser tab. Data lives in localStorage on that
 - Today / week / month totals and simple insights charts
 - Shared categories with rename propagation
 - CSV export; validated JSON backup import/export; clear all
+- Light / dark / system theme (persisted in this browser)
 - No sync, accounts, or server storage in the current mode
 - Currency is currently hard-coded to THB in the UI formatters
 
