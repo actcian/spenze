@@ -1,12 +1,14 @@
 "use client";
 
 import { ChangeEvent, useRef } from "react";
-import { Button, toast } from "@heroui/react";
+import { Button, ToggleButton, ToggleButtonGroup, toast } from "@heroui/react";
 import { AppShell } from "@/components/app-shell";
 import { PageTitle } from "@/components/page-title";
 import { useExpenses } from "@/components/expense-provider";
+import { useTheme } from "@/components/theme-provider";
 import { escapeCsv, storedExpenseSchema } from "@/lib/domain";
 import { Expense } from "@/lib/expense-repository";
+import type { ThemePreference } from "@/lib/theme";
 
 function download(filename: string, content: string, type: string) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -19,6 +21,7 @@ function download(filename: string, content: string, type: string) {
 
 export default function Settings() {
   const { expenses, replaceExpenses } = useExpenses();
+  const { preference, setPreference } = useTheme();
   const input = useRef<HTMLInputElement>(null);
 
   function exportCsv() {
@@ -69,9 +72,34 @@ export default function Settings() {
 
   return (
     <AppShell>
-      <PageTitle title="Settings" description="Export, import, or clear local data." />
+      <PageTitle title="Settings" description="Appearance, backup, and local data." />
 
       <div className="grid lower stack-sm">
+        <div className="card">
+          <div className="sectionhead">
+            <h2>Appearance</h2>
+          </div>
+          <p className="muted">Dark keeps a warm paper capture card on a night-desk shell.</p>
+          <ToggleButtonGroup
+            aria-label="Theme"
+            className="theme-choice"
+            fullWidth
+            isDetached
+            selectedKeys={new Set([preference])}
+            selectionMode="single"
+            onSelectionChange={(keys) => {
+              const value = [...keys][0];
+              if (value === "light" || value === "dark" || value === "system") {
+                setPreference(value as ThemePreference);
+              }
+            }}
+          >
+            <ToggleButton id="light">Light</ToggleButton>
+            <ToggleButton id="dark">Dark</ToggleButton>
+            <ToggleButton id="system">System</ToggleButton>
+          </ToggleButtonGroup>
+        </div>
+
         <div className="card">
           <div className="sectionhead">
             <h2>Backup</h2>

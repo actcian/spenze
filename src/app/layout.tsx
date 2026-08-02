@@ -3,6 +3,7 @@ import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { ExpenseProvider } from "@/components/expense-provider";
 import { Providers } from "@/components/providers";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme";
 
 const sans = Source_Sans_3({
   subsets: ["latin"],
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`light ${sans.variable} ${serif.variable}`} data-theme="light">
+    <html lang="en" className={`light ${sans.variable} ${serif.variable}`} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }} />
+      </head>
       <body>
         <Providers>
           <ExpenseProvider>{children}</ExpenseProvider>
